@@ -61,7 +61,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 39360,
-    "path": "\\\\?\\C:\\github\\poiesis\\showground-diesel-genset\\dist\\showground-diesel-genset.10d",
+    "path": "\\/?/<workspace>/poiesis/showground-diesel-genset/dist/showground-diesel-genset.10d",
     "sha256": "b9250bc38fdd04d9bf1eb3b2d6d738ce95a3b1575ce06409f43781d9bc9ee5d3"
   },
   "textures": {

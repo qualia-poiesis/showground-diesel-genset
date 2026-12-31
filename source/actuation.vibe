@@ -1,69 +1,43 @@
 import "vibe:0.1/math" as math;
 requires [capability("capability.invoke")];
 
-// showground-diesel-genset runtime actuation (made_world / prop_structure)
-// Hooks: on_spawn, on_tick, on_trigger, on_macro, summarize_observation.
+// showground-diesel-genset community showground precinct runtime script.
+let entity_iri = "https://ns.civics.au/poiesis/entities/showground-diesel-genset";
+let precinct = capability.invoke("qualia.civics.evaluate_showground_precinct", {
+    entity_iri: entity_iri,
+    width_m: 3.40,
+    height_m: 1.82,
+    length_m: 1.50,
+    stewardship: "community_trust"
+});
 
-pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
-    if x < lo { return lo; }
-    if x > hi { return hi; }
-    return x;
+pure fn clamp(v: f64, lo: f64, hi: f64) -> f64 {
+    if v < lo { return lo; }
+    if v > hi { return hi; }
+    return v;
 }
 
-pure fn on_spawn(terrain_y: f64, epoch_year: f64) {
+pure fn evaluate_arena_lighting(daylight_01: f64) {
+    let d = clamp(daylight_01, 0.0, 1.0);
     return {
-        entity_iri: "https://qualia.poiesis.org/entities/showground-diesel-genset",
-        domain: "made_world",
-        grounded_datum_y_m: terrain_y,
-        mechanism_state: "rest_alert",
-        epoch_year: clamp(epoch_year, 2013.0, 2026.0),
-        non_violent: true
+        entity_iri: entity_iri,
+        floodlight_output_01: 1.0 - d,
+        glare_shield_active: true
     };
 }
 
-pure fn on_tick(speed_ms: f64, time_s: f64, wind_ms: f64) {
-    let two_pi = 6.283185307179586;
-    let breath = 0.5 + 0.5 * math.sin(two_pi * 0.35 * time_s);
-    let sway = 0.04 * clamp(wind_ms, 0.0, 18.0) * math.sin(two_pi * 0.25 * time_s);
-    let gait = clamp(speed_ms / 1.5, 0.0, 1.0);
+pure fn evaluate_pavilion_ventilation(wind_ms: f64) {
     return {
-        morph_respiratory_or_service: breath,
-        morph_wind_or_suspension: sway,
-        clip_weight_rest: 1.0 - gait,
-        clip_weight_active: gait
+        entity_iri: entity_iri,
+        passive_airflow_m3_s: clamp(wind_ms, 0.0, 20.0) * 1.45,
+        ground_datum_y_m: 0.0
     };
 }
 
-pure fn on_trigger(trigger_id: f64, distance_m: f64) {
-    let proximity = if distance_m < 28.0 { 1.0 } else { 0.0 };
+pure fn describe_showground_state(daylight_01: f64, wind_ms: f64) {
     return {
-        trigger_id: trigger_id,
-        proximity_wake: proximity,
-        yield_or_open: proximity,
-        non_violent: true
+        entity_iri: entity_iri,
+        lighting: evaluate_arena_lighting(daylight_01),
+        ventilation: evaluate_pavilion_ventilation(wind_ms)
     };
 }
-
-pure fn on_macro(macro_id: f64, season_01: f64) {
-    return {
-        macro_id: macro_id,
-        season_01: clamp(season_01, 0.0, 1.0),
-        phenology_or_epoch_blend: clamp(season_01, 0.0, 1.0)
-    };
-}
-
-pure fn summarize_observation(satiety_or_load_01: f64, visitors: f64) {
-    return {
-        entity_iri: "https://qualia.poiesis.org/entities/showground-diesel-genset",
-        asset_class: "prop_structure",
-        load_01: clamp(satiety_or_load_01, 0.0, 1.0),
-        visitor_count: visitors,
-        summary: "showground-diesel-genset nominal; SKL2 rig, EONT triggers, and GTOP sockets addressable"
-    };
-}
-
-let sample_spawn = on_spawn(0.0, 2024.0);
-let sample_tick = on_tick(0.4, 1.2, 2.0);
-let sample_trigger = on_trigger(1.0, 12.0);
-let sample_macro = on_macro(1.0, 0.5);
-let sample_summary = summarize_observation(0.7, 1.0);
