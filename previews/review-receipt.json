@@ -19,7 +19,7 @@
       0.9100000262260437,
       0.0
     ],
-    "colors": "canonical-SurfaceReading",
+    "colors": "absent-renderer-default",
     "field_representation": "QuantizedMesh",
     "holo_segment_count": 24,
     "lighting": {
@@ -42,7 +42,7 @@
         0.40824830532073975
       ]
     },
-    "materials": "canonical-MAT1",
+    "materials": "canonical-MAT5",
     "normals": "authored",
     "requested_camera_distance": 5.838972091674805,
     "screen_space_ao_available": true,
@@ -60,16 +60,21 @@
   "schema": "synth.native-10d-preview/v1",
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
-    "bytes": 39360,
-    "path": "\\/?/<workspace>/poiesis/showground-diesel-genset/dist/showground-diesel-genset.10d",
-    "sha256": "b9250bc38fdd04d9bf1eb3b2d6d738ce95a3b1575ce06409f43781d9bc9ee5d3"
+    "bytes": 42048,
+    "path": "\\\\?\\C:\\github\\poiesis\\showground-diesel-genset\\dist\\showground-diesel-genset.10d",
+    "sha256": "60d74911e694e8fe0bd1e84529edf2466c527fff9c809e16330da8b413a5791f"
   },
   "textures": {
-    "status": "no HMC supplied; renderer fallback textures may be used"
+    "asset_key": "outputs/showground-diesel-genset.10d",
+    "auto_discovered": true,
+    "hmc_path": "\\\\?\\C:\\github\\poiesis\\showground-diesel-genset\\dist\\showground-diesel-genset.hmc",
+    "hmc_sha256": "9a8377e9f33b2906fb66587d60767f8189793f6864a40f870de79ec208d29b67",
+    "requested": 0,
+    "resident": 0
   },
   "views": [
     {
-      "bytes": 414213,
+      "bytes": 688870,
       "camera_distance_applied": 5.838972091674805,
       "camera_distance_requested": 5.838972091674805,
       "camera_pitch": 0.2800000011920929,
@@ -80,12 +85,12 @@
       ],
       "camera_yaw": 0.7200000286102295,
       "file": "three-quarter-view-assumed.png",
-      "height": 2048,
-      "sha256": "1b8de0ec4dc303dfac30c180c7e387b6d8af01b2b96a93408ce0b785141d0292",
-      "width": 2048
+      "height": 768,
+      "sha256": "a77573532b30323e8e30edcfefc3b369440ee1e4d9a4abaf8bdf760f9487191e",
+      "width": 768
     },
     {
-      "bytes": 205061,
+      "bytes": 669347,
       "camera_distance_applied": 5.838972091674805,
       "camera_distance_requested": 5.838972091674805,
       "camera_pitch": 0.11999999731779099,
@@ -96,12 +101,12 @@
       ],
       "camera_yaw": 1.5707963705062866,
       "file": "side-view-assumed.png",
-      "height": 2048,
-      "sha256": "0fabf5fc4f4de69afc45e98e27bf115cde763f6f4c7bb704e0e6abdb9482d1dc",
-      "width": 2048
+      "height": 768,
+      "sha256": "487358cac1f23acc271251522e57edbc8c7738f25b1b2d762744a873e48343a6",
+      "width": 768
     },
     {
-      "bytes": 279537,
+      "bytes": 673761,
       "camera_distance_applied": 5.838972091674805,
       "camera_distance_requested": 5.838972091674805,
       "camera_pitch": 0.11999999731779099,
@@ -112,9 +117,9 @@
       ],
       "camera_yaw": 0.0,
       "file": "front-view-assumed.png",
-      "height": 2048,
-      "sha256": "7e4b149750d8bed6307d2f3ecd622980239383fffc7e6a5fa1c1466bad7ca5cf",
-      "width": 2048
+      "height": 768,
+      "sha256": "1f79f9cd6efe9b434e8c34916be032025b68b3f6492cd042d6fa9ef6fa57323e",
+      "width": 768
     }
   ]
 }
