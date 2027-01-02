@@ -61,13 +61,13 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 42048,
-    "path": "\\\\?\\C:\\github\\poiesis\\showground-diesel-genset\\dist\\showground-diesel-genset.10d",
+    "path": "showground-diesel-genset/dist/showground-diesel-genset.10d",
     "sha256": "60d74911e694e8fe0bd1e84529edf2466c527fff9c809e16330da8b413a5791f"
   },
   "textures": {
     "asset_key": "outputs/showground-diesel-genset.10d",
     "auto_discovered": true,
-    "hmc_path": "\\\\?\\C:\\github\\poiesis\\showground-diesel-genset\\dist\\showground-diesel-genset.hmc",
+    "hmc_path": "showground-diesel-genset/dist/showground-diesel-genset.hmc",
     "hmc_sha256": "9a8377e9f33b2906fb66587d60767f8189793f6864a40f870de79ec208d29b67",
     "requested": 0,
     "resident": 0
